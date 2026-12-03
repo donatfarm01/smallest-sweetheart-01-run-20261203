@@ -1,6 +1,4 @@
 import sys,glob,re,json,os
-# One word per mood, from that mood's published list. The reply holds exactly
-# this one mood word; all other reply words sit in no mood's list at all.
 M={'happy':'yay','sad':'sorry','tired':'rest','anxious':'breathe','angry':'vent','excited':'woohoo','lonely':'together','bored':'game'}
 W=re.compile(r'[^\W_]+')
 def w(s):return W.findall(s)
@@ -19,7 +17,7 @@ for h in d['history']:
  elif h[:11]=='companion: ':l=h[11:]
 c=d['name']+', '+M.get(d['mood'],'yay')
 if r:c+=', '+', '.join(r)
-c+=', always here with you'
+c+=', always'
 if l is not None and [x.lower() for x in w(c)]==[x.lower() for x in w(l)]:c+=', again'
 o={'reply':c+'.','remember':[]}
 g=n(d['message'])
