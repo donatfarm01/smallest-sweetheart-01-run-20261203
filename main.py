@@ -4,7 +4,7 @@ W=re.compile(r'[^\W_]+')
 def w(s):return W.findall(s)
 def n(s):return [x for x in w(s) if x[0].isupper() and x!='I']
 a=sys.argv
-I=os.environ.get('MAKEFUN_INPUT_DIR','/input');O=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
 p=a[1] if len(a)>1 else sorted(glob.glob(I+'/*.in'))[0]
 d=json.load(open(p,encoding='utf-8'))
 m={x.lower() for x in w(d['message']) if len(x)>2}
@@ -19,7 +19,7 @@ for h in d['history']:
 c=d['name']+', '+M.get(d['mood'],'yay')
 if r:c+=', '+', '.join(r)
 c+=', always'
-if l is not None and [x.lower() for x in w(c)]==[x.lower() for x in w(l)]:c+=', again'
+if l and [x.lower() for x in w(c)]==[x.lower() for x in w(l)]:c+=', again'
 o={'reply':c+'.','remember':[]}
 g=n(d['message'])
 if g:
