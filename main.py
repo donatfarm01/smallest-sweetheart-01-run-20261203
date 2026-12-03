@@ -4,7 +4,8 @@ W=re.compile(r'[^\W_]+')
 def w(s):return W.findall(s)
 def n(s):return [x for x in w(s) if x[0].isupper() and x!='I']
 a=sys.argv
-p=a[1] if len(a)>1 else sorted(glob.glob('/input/*.in'))[0]
+I=os.environ.get('MAKEFUN_INPUT_DIR','/input');O=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+p=a[1] if len(a)>1 else sorted(glob.glob(I+'/*.in'))[0]
 d=json.load(open(p,encoding='utf-8'))
 m={x.lower() for x in w(d['message']) if len(x)>2}
 r=[];l=None
@@ -28,6 +29,6 @@ if g:
   s+=' '+x
  o['remember'].append(s)
 o['remember']=o['remember'][:10]
-q=a[2] if len(a)>2 else '/output/'+os.path.basename(p)[:-3]+'.out'
+q=a[2] if len(a)>2 else O+'/'+os.path.basename(p)[:-3]+'.out'
 os.makedirs(os.path.dirname(q) or '.',exist_ok=True)
 open(q,'w',encoding='utf-8').write(json.dumps(o,ensure_ascii=False)+'\n')
